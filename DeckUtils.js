@@ -1,19 +1,23 @@
 // DeckUtils.js
-// Utilities for creating and shuffling the deck
-
 const SUITS = ['♥', '♦', '♣', '♠'];
 const VALUES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 
+function uid() {
+  return Math.random().toString(36).slice(2, 9);
+}
+
 /**
  * Creates a standard 52-card deck.
+ * Uses a short uid per deck so ids remain unique across resets/wildcards.
  */
 function createFullDeck() {
   const deck = [];
+  const deckPrefix = uid();
   let idCounter = 1;
   SUITS.forEach(suit => {
     VALUES.forEach(value => {
       deck.push({
-        id: `${suit}-${value}-${idCounter++}`,
+        id: `${deckPrefix}-${suit}-${value}-${idCounter++}`,
         suit,
         value,
         isWild: false
@@ -42,7 +46,7 @@ function createWildcard() {
   const randomSuit = SUITS[Math.floor(Math.random() * SUITS.length)];
   const randomValue = VALUES[Math.floor(Math.random() * VALUES.length)];
   return {
-    id: `WILD-${randomSuit}-${randomValue}-${Date.now()}-${Math.random()}`,
+    id: `WILD-${uid()}-${Date.now()}`,
     suit: randomSuit,
     value: randomValue,
     isWild: true
