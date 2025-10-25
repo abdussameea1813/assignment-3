@@ -164,16 +164,17 @@ const importHandFile = (file) => {
       </p>
 
       {/* Card Grid */}
-      <div className="grid grid-cols-6 gap-4 justify-items-center">
-        {hand.map((card) => (
-          <Card
-            key={card.id}
-            card={card}
-            isPicked={card.id === pickedCardId}
-            onClick={() => handleCardClick(card.id)}
-          />
-        ))}
-      </div>
+<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 justify-items-center">
+  {hand.map((card) => (
+    <Card
+      key={card.id}
+      card={card}
+      isPicked={card.id === pickedCardId}
+      onClick={() => handleCardClick(card.id)}
+    />
+  ))}
+</div>
+
     </div>
   );
 }
