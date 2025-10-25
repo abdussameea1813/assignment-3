@@ -9,21 +9,21 @@ function Card({ card, isPicked, onClick }) {
 
   const border = isPicked ? 'ring-4 ring-amber-400' : 'border border-white/20';
 
-  // small stable-ish rotation derived from id hash to avoid re-randomizing on each render
+  // deterministic rotation from id to avoid different rotation across renders
   const seed = card.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-  const rotation = (seed % 9) - 4; // -4 .. +4
+  const rotation = (seed % 9) - 4; // -4 .. +4 degrees
 
   return (
     <div
       onClick={onClick}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => { if (e.key === 'Enter') onClick(); }}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } }}
       className={`flex flex-col items-center justify-center w-20 h-28 rounded-2xl ${baseColor} ${border} shadow-lg
                   backdrop-blur-md transition-transform transform hover:-translate-y-2 hover:scale-105 hover:shadow-2xl cursor-pointer select-none`}
       style={{ transform: `rotate(${rotation}deg)` }}
       aria-pressed={isPicked}
-      aria-label={`card ${card.value} of ${card.suit}${card.isWild ? ' wildcard' : ''}`}
+      aria-label={`card ${card.value} ${card.suit}${card.isWild ? ' wildcard' : ''}`}
     >
       <span className="text-2xl font-bold">{card.value}</span>
       <span className="text-xl">{card.suit}</span>
