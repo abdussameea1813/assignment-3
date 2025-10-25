@@ -102,6 +102,37 @@ function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [deck, hand, pickedCardId]); // keep deps to ensure handlers have latest state
 
+  const exportHand = () => {
+  const data = JSON.stringify(hand, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hand.json';
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+const importHandFile = (file) => {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (Array.isArray(parsed)) {
+        setHand(parsed);
+        // remove any picked card id if not present
+        setPickedCardId(null);
+      } else {
+        alert('Invalid hand file (expected JSON array).');
+      }
+    } catch (err) {
+      alert('Failed to parse JSON: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+};
+
   return (
     <div className="flex flex-col items-center space-y-8">
       <h1 className="text-4xl font-bold tracking-wide text-amber-400 drop-shadow-md">
@@ -117,6 +148,14 @@ function App() {
         <button onClick={handleToss} className="bg-gray-600 hover:bg-gray-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md transform hover:-translate-y-1">Toss</button>
         <button onClick={handleWildcard} className="bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md transform hover:-translate-y-1">Wildcard</button>
         <button onClick={handleRegroup} className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md transform hover:-translate-y-1">Regroup</button>
+        <div className="flex items-center gap-2">
+  <button onClick={exportHand} className="bg-yellow-600 hover:bg-yellow-700 text-white font-semibold px-3 py-2 rounded-xl shadow-md">Export Hand</button>
+
+  <label className="bg-white/10 hover:bg-white/20 text-white font-semibold px-3 py-2 rounded-xl shadow-md cursor-pointer">
+    Import Hand
+    <input type="file" accept=".json,application/json" onChange={(e) => importHandFile(e.target.files[0])} className="hidden" />
+  </label>
+</div>
       </div>
 
       {/* Deck Indicator */}
