@@ -1,10 +1,30 @@
 // App.js
+function useLocalState(key, initial) {
+  const [state, setState] = React.useState(() => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : initial;
+    } catch {
+      return initial;
+    }
+  });
+  React.useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+    } catch {}
+  }, [key, state]);
+  return [state, setState];
+}
+
 function App() {
-  const [deck, setDeck] = React.useState(() => shuffle(createFullDeck()));
-  const [hand, setHand] = React.useState([]);
+  const [deck, setDeck] = useLocalState('deck', shuffle(createFullDeck()));
+  const [hand, setHand] = useLocalState('hand', []);
   const [pickedCardId, setPickedCardId] = React.useState(null);
 
-  // --- Core Actions ---
+  // rest of handlers unchanged from previous commit...
+  // (dealCards, handleDraw, handleReset, handleRegroup, handleWildcard, handleCardClick, handleToss)
+  // For brevity, reuse their implementations (same as last commit).
+
   const dealCards = (count) => {
     const newDeck = [...deck];
     const dealt = [];
@@ -24,7 +44,8 @@ function App() {
   };
 
   const handleReset = () => {
-    setDeck(shuffle(createFullDeck()));
+    const fresh = shuffle(createFullDeck());
+    setDeck(fresh);
     setHand([]);
     setPickedCardId(null);
   };
@@ -60,7 +81,6 @@ function App() {
     setPickedCardId(null);
   };
 
-  // --- Render ---
   return (
     <div className="flex flex-col items-center space-y-8">
       <h1 className="text-4xl font-bold tracking-wide text-amber-400 drop-shadow-md">
