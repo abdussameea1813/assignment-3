@@ -4,6 +4,7 @@ function App() {
   const [hand, setHand] = React.useState([]);
   const [pickedCardId, setPickedCardId] = React.useState(null);
 
+  // --- Core Actions ---
   const dealCards = (count) => {
     const newDeck = [...deck];
     const dealt = [];
@@ -15,20 +16,82 @@ function App() {
     setPickedCardId(null);
   };
 
+  const handleDraw = () => {
+    if (deck.length === 0) return;
+    const newCard = deck[0];
+    setDeck(deck.slice(1));
+    setHand([...hand, newCard]);
+  };
+
+  const handleReset = () => {
+    setDeck(shuffle(createFullDeck()));
+    setHand([]);
+    setPickedCardId(null);
+  };
+
+  const handleRegroup = () => {
+    setHand(shuffle(hand));
+  };
+
+  const handleWildcard = () => {
+    setHand([...hand, createWildcard()]);
+  };
+
+  const handleCardClick = (clickedId) => {
+    if (!pickedCardId) {
+      setPickedCardId(clickedId);
+    } else if (pickedCardId === clickedId) {
+      setPickedCardId(null);
+    } else {
+      const newHand = [...hand];
+      const i1 = newHand.findIndex(c => c.id === pickedCardId);
+      const i2 = newHand.findIndex(c => c.id === clickedId);
+      if (i1 >= 0 && i2 >= 0) {
+        [newHand[i1], newHand[i2]] = [newHand[i2], newHand[i1]];
+        setHand(newHand);
+      }
+      setPickedCardId(null);
+    }
+  };
+
+  const handleToss = () => {
+    if (!pickedCardId) return;
+    setHand(hand.filter(c => c.id !== pickedCardId));
+    setPickedCardId(null);
+  };
+
+  // --- Render ---
   return (
     <div className="flex flex-col items-center space-y-8">
-      <h1 className="text-4xl font-bold tracking-wide text-amber-400 drop-shadow-md">🎴 React Card Deck</h1>
+      <h1 className="text-4xl font-bold tracking-wide text-amber-400 drop-shadow-md">
+        🎴 React Card Deck
+      </h1>
 
+      {/* Buttons */}
       <div className="flex flex-wrap justify-center gap-4">
-        <button onClick={() => dealCards(5)} className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md">Deal 5</button>
-        <button onClick={() => dealCards(7)} className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md">Deal 7</button>
+        <button onClick={() => dealCards(5)} className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md transform hover:-translate-y-1">Deal 5</button>
+        <button onClick={() => dealCards(7)} className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md transform hover:-translate-y-1">Deal 7</button>
+        <button onClick={handleDraw} className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md transform hover:-translate-y-1">Draw</button>
+        <button onClick={handleReset} className="bg-gray-600 hover:bg-gray-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md transform hover:-translate-y-1">Reset</button>
+        <button onClick={handleToss} className="bg-gray-600 hover:bg-gray-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md transform hover:-translate-y-1">Toss</button>
+        <button onClick={handleWildcard} className="bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md transform hover:-translate-y-1">Wildcard</button>
+        <button onClick={handleRegroup} className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl shadow-md transform hover:-translate-y-1">Regroup</button>
       </div>
 
-      <p className="text-gray-300 text-sm">{deck.length > 0 ? `Cards remaining: ${deck.length}` : 'No cards remaining!'}</p>
+      {/* Deck Indicator */}
+      <p className="text-gray-300 text-sm">
+        {deck.length > 0 ? `Cards remaining: ${deck.length}` : 'No cards remaining!'}
+      </p>
 
+      {/* Card Grid */}
       <div className="grid grid-cols-6 gap-4 justify-items-center">
-        {hand.map(card => (
-          <Card key={card.id} card={card} isPicked={card.id === pickedCardId} onClick={() => setPickedCardId(card.id)} />
+        {hand.map((card) => (
+          <Card
+            key={card.id}
+            card={card}
+            isPicked={card.id === pickedCardId}
+            onClick={() => handleCardClick(card.id)}
+          />
         ))}
       </div>
     </div>
