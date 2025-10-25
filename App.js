@@ -81,6 +81,27 @@ function App() {
     setPickedCardId(null);
   };
 
+  React.useEffect(() => {
+    function onKey(e) {
+      // don't trigger when typing in input (none exist now) — guard anyway
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'd') handleDraw();
+      if (key === 'r') handleReset();
+      if (key === 'w') handleWildcard();
+      if (key === 't') handleToss();
+      if (key === 'g') handleRegroup();
+      // digits 1-9 -> deal that many (but cap to 9)
+      if (/\d/.test(key)) {
+        const n = parseInt(key, 10);
+        if (n > 0) dealCards(n);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [deck, hand, pickedCardId]); // keep deps to ensure handlers have latest state
+
   return (
     <div className="flex flex-col items-center space-y-8">
       <h1 className="text-4xl font-bold tracking-wide text-amber-400 drop-shadow-md">
