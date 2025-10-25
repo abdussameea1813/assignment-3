@@ -158,10 +158,24 @@ const importHandFile = (file) => {
 </div>
       </div>
 
-      {/* Deck Indicator */}
-      <p className="text-gray-300 text-sm">
-        {deck.length > 0 ? `Cards remaining: ${deck.length}` : 'No cards remaining!'}
-      </p>
+      {/* Deck indicator + click area */}
+<div className="flex items-center gap-4">
+  <div
+    onClick={handleDraw}
+    role="button"
+    tabIndex={0}
+    onKeyDown={(e) => { if (e.key === 'Enter') handleDraw(); }}
+    className="w-24 h-12 flex items-center justify-center rounded-lg border border-white/20 bg-white/5 cursor-pointer shadow-inner"
+    aria-label="Deck - click to draw"
+  >
+    <span className="text-sm">Deck</span>
+  </div>
+
+  <div className="text-gray-300 text-sm">
+    {deck.length > 0 ? `Cards remaining: ${deck.length}` : 'No cards remaining!'}
+  </div>
+</div>
+
 
       {/* Card Grid */}
 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 justify-items-center">
