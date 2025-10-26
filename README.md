@@ -1,4 +1,4 @@
-# 🎴 React Card Deck Masterclass
+# 🎴 React Card Deck Assignment
 
 **Author:** Abdussameea Patel  
 **Student ID:** 000915103  
