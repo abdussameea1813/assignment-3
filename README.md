@@ -1,28 +1,33 @@
-# React Card Deck Masterclass
+# 🎴 React Card Deck Masterclass
 
-## Quick start
-1. Open `index.html` in a browser (serve with a static server for best results; local file works with UMD + Babel).
-2. The app is built with React UMD + Babel (no bundler needed). Files:
-   - `index.html`
-   - `DeckUtils.js`
-   - `Card.js`
-   - `App.js`
+**Author:** Abdussameea Patel  
+**Student ID:** 000915103  
+**Course:** COMP-10244 - Mobile Web Programming  
+**Date:** 26-10-2025  
 
-## Features
-- Deal 5 / Deal 7
-- Draw, Reset, Wildcard, Toss, Regroup
-- Click deck to draw
-- Export/Import hand as JSON
-- Keyboard shortcuts
+---
 
-## Keyboard Shortcuts
-- `D` — Draw
-- `R` — Reset
-- `W` — Wildcard
-- `T` — Toss selected card
-- `G` — Regroup (shuffle hand)
-- `1`..`9` — Deal that many cards
+## 🧠 Project Overview
+This project is a React-based interactive card deck simulator.  
+It allows users to:
+- Deal 5 or 7 cards  
+- Draw additional cards  
+- Toss selected cards  
+- Shuffle or regroup their hand  
+- Add random wildcards  
+- Reset the entire deck  
 
-## Notes
-- Tailwind used via CDN; components use Tailwind utility classes.
-- LocalStorage persists `deck` and `hand`.
+Built using **React 18**, **Tailwind CSS**, and **Babel**, this project demonstrates component-based design, dynamic state management, and clean UI practices.
+
+---
+
+## 🚀 Features
+✅ Create and shuffle a full 52-card deck  
+✅ Draw, toss, regroup, and reset deck  
+✅ Add wildcards dynamically  
+✅ Interactive card selection and swapping  
+✅ Tailwind-styled responsive UI  
+
+---
+
+## ⚙

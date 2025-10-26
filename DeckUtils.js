@@ -1,4 +1,7 @@
 // DeckUtils.js
+// StAuth10244: I Abdussameea Patel, 000915103 certify that this material is my original work.
+// No other person’s work has been used without due acknowledgement.
+// I have not made my work available to anyone else.
 const SUITS = ['♥', '♦', '♣', '♠'];
 const VALUES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 
